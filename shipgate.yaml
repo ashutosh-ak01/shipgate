@@ -1,0 +1,56 @@
+# shipgate configuration contract
+# Both local scripts (scripts/*.sh) and GitHub Actions workflows read this file.
+
+project:
+  name: "my-project"
+  # Supported presets: auto | node | python | go | rust | custom
+  stack: "custom"
+  default_branch: "main"
+
+# Deterministic commands executed by scripts/verify.sh.
+# Leave a command empty ("") to skip that step.
+commands:
+  install: ""
+  lint: ""
+  typecheck: ""
+  test: ""
+  build: ""
+  security: ""
+
+# Risk classification and diff guardrails used by scripts/risk-classify.sh.
+risk:
+  tier0_paths:
+    - "docs/**"
+    - "*.md"
+    - "templates/**"
+    - "examples/**"
+  # Any change matching these paths is automatically Tier 2 (High) and flagged
+  # as a protected path requiring explicit human/CODEOWNERS sign-off.
+  protected_paths:
+    - ".github/workflows/**"
+    - "AGENTS.md"
+    - "shipgate.yaml"
+    - "migrations/**"
+    - "**/auth/**"
+    - "**/security/**"
+    - "**/.env*"
+  # Thresholds for escalating diff size
+  max_changed_files_tier0: 5
+  max_changed_files_tier1: 15
+  max_changed_lines_tier1: 600
+
+# Agent execution bounds
+agent:
+  # Configurable provider hint for CI integrations: dry-run | anthropic | openai | gemini | custom
+  provider: "dry-run"
+  branch_prefix: "agent/"
+  max_auto_fix_retries: 3
+  require_human_approval_for_merge: true
+  allow_auto_merge: false
+  commit_trailer: "Agent-Role"
+
+# Label namespace used by the GitHub Actions state machine
+labels:
+  prefix: "shipgate:"
+  pause_label: "shipgate:pause"
+  override_label: "shipgate:protected-override"

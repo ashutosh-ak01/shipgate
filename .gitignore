@@ -1,0 +1,28 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Runtime / Handoff state
+.shipgate-state/
+.worktrees/
+state/
+tmp/
+
+# Secrets / Local env
+.env
+.env.*
+!.env.example
+
+# Language build caches (common defaults)
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+coverage/
